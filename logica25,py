@@ -1,0 +1,54 @@
+estoque = {}
+
+def adicionar_item(nome, quantidade):
+    """Adiciona um novo item ou aumenta a quantidade de um existente."""
+    if nome in estoque:
+        estoque[nome] += quantidade
+    else:
+        estoque[nome] = quantidade
+    print(f"Item '{nome}' atualizado. Quantidade atual: {estoque[nome]}")
+
+def remover_item(nome, quantidade):
+    """Remove determinada quantidade de um item (se existir)."""
+    if nome not in estoque:
+        print("Item não encontrado no estoque.")
+        return
+    
+    if quantidade > estoque[nome]:
+        print("Quantidade solicitada maior que a disponível.")
+        return
+    
+    estoque[nome] -= quantidade
+    print(f"Item '{nome}' atualizado. Quantidade atual: {estoque[nome]}")
+
+    if estoque[nome] == 0:
+        print(f"O item '{nome}' acabou e foi removido do estoque.")
+        del estoque[nome]
+
+def consultar_item(nome):
+    """Exibe a quantidade disponível de um item."""
+    if nome in estoque:
+        print(f"{nome}: {estoque[nome]} unidades")
+    else:
+        print("Item não encontrado.")
+
+def listar_estoque():
+    """Exibe todos os itens do estoque."""
+    if not estoque:
+        print("Estoque vazio.")
+        return
+    
+    print("\n--- ESTOQUE ATUAL ---")
+    for item, qtd in estoque.items():
+        print(f"{item}: {qtd} unidades")
+    print("----------------------")
+
+# --------------------------
+# Exemplo de uso:
+# --------------------------
+
+adicionar_item("Camisa", 10)
+adicionar_item("Calça", 5)
+remover_item("Camisa", 3)
+consultar_item("Camisa")
+listar_estoque()
